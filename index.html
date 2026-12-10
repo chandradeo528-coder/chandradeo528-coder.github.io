@@ -52,22 +52,28 @@
             font-size: 14px;
             color: white;
         }
-        .call-btn {
-            background-color: #2563eb;
-        }
-        .call-btn:hover {
-            background-color: #1d4ed8;
-        }
-        .map-btn {
-            background-color: #d97706;
-        }
-        .map-btn:hover {
-            background-color: #b45309;
+        .call-btn { background-color: #2563eb; }
+        .map-btn { background-color: #d97706; }
+        .offer-banner {
+            background: linear-gradient(90deg, #f59e0b, #ea580c);
+            color: white;
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
         .container {
             max-width: 600px;
             margin: 20px auto;
             padding: 0 15px;
+        }
+        .shop-banner {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         .card {
             background: white;
@@ -81,10 +87,9 @@
             height: 240px;
             object-fit: cover;
             display: block;
+            background-color: #e5e7eb;
         }
-        .card-content {
-            padding: 20px;
-        }
+        .card-content { padding: 20px; }
         .card h2 {
             margin: 0 0 8px;
             font-size: 22px;
@@ -111,9 +116,7 @@
             font-weight: bold;
             font-size: 16px;
         }
-        .btn:hover {
-            background-color: #16a34a;
-        }
+        .btn:hover { background-color: #16a34a; }
         footer {
             background-color: #1e293b;
             color: #f8fafc;
@@ -127,9 +130,7 @@
             display: block;
             margin-bottom: 5px;
         }
-        .footer-links {
-            margin-top: 12px;
-        }
+        .footer-links { margin-top: 12px; }
         .footer-links a {
             color: #38bdf8;
             text-decoration: none;
@@ -150,9 +151,18 @@
         </div>
     </header>
 
+    <!-- खास ऑफर पट्टी -->
+    <div class="offer-banner">
+        🎉 विशेष ऑफर: शादी-विवाह और थोक खरीदारी पर भारी छूट उपलब्ध! 🎉
+    </div>
+
     <div class="container">
+        <!-- दुकान की मुख्य फ़ोटो -->
+        <img src="dukaan.jpg" alt="New Fancy Vastralaya दुकान" class="shop-banner" onerror="this.style.display='none'">
+
+        <!-- 1. साड़ी -->
         <div class="card">
-            <img src="saree.jpg" onerror="this.src='https://unsplash.com'" alt="बनारसी और फैंसी साड़ी">
+            <img src="saree.jpg" alt="बनारसी और फैंसी साड़ी" onerror="this.style.display='none'">
             <div class="card-content">
                 <h2>बनारसी और फैंसी साड़ी कलेक्शन</h2>
                 <p>शादी-विवाह और त्योहारों के लिए लेटेस्ट डिज़ाइन</p>
@@ -161,8 +171,9 @@
             </div>
         </div>
 
+        <!-- 2. सूट -->
         <div class="card">
-            <img src="suit.jpg" onerror="this.src='https://unsplash.com'" alt="लेडीज सूट और कुर्ती सेट">
+            <img src="suit.jpg" alt="लेडीज सूट और कुर्ती सेट" onerror="this.style.display='none'">
             <div class="card-content">
                 <h2>लेडीज सूट और कुर्ती सेट</h2>
                 <p>कॉटन और पार्टी वियर सूट के आकर्षक रंग</p>
@@ -171,8 +182,20 @@
             </div>
         </div>
 
+        <!-- 3. लहंगा -->
         <div class="card">
-            <img src="kids.jpg" onerror="this.src='https://unsplash.com'" alt="मेंस और किड्स वियर">
+            <img src="lehenga.jpg" alt="ब्राइडल और पार्टी लहंगा" onerror="this.style.display='none'">
+            <div class="card-content">
+                <h2>ब्राइडल और पार्टी लहंगा कलेक्शन</h2>
+                <p>शादी-विवाह के लिए खास डिज़ाइनर लहंगे</p>
+                <div class="price">शुरुआती कीमत: ₹1499</div>
+                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
+            </div>
+        </div>
+
+        <!-- 4. मेंस और किड्स -->
+        <div class="card">
+            <img src="kids.jpg" alt="मेंस और किड्स वियर" onerror="this.style.display='none'">
             <div class="card-content">
                 <h2>मेंस और किड्स वियर</h2>
                 <p>शर्ट, जींस और बच्चों के फैंसी कपड़े</p>
@@ -180,19 +203,22 @@
                 <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
             </div>
         </div>
-    </div>
 
-    <footer>
-        <strong>New Fancy Vastralaya</strong>
-        प्रोपराइटर: चंद्र देव प्रसाद (Chandra Deo Prasad)<br>
-        समय: सुबह 9:00 बजे से रात 9:00 बजे तक<br>
-        संपर्क करें: <a href="tel:+919934774423" style="color: #93c5fd; text-decoration: none;">+91 99347 74423</a><br>
-        पता: वार्ड नंबर-15, गढ़िया चौक, हरपुर पूसा, समस्तीपुर, बिहार - 848125
-        <div class="footer-links">
-            <a href="tel:+919934774423">📞 कॉल करें</a> | 
-            <a href="https://google.com" target="_blank">📍 Google Map पर देखें</a>
+        <!-- 5. विंटर वियर (ठंड के कपड़े) -->
+        <div class="card">
+            <img src="winter.jpg" alt="ठंड के कपड़े और जैकेट" onerror="this.style.display='none'">
+            <div class="card-content">
+                <h2>विंटर वियर (ठंड के कपड़े)</h2>
+                <p>गर्म जैकेट, स्वेटर, शॉल और इनरवियर का नया स्टॉक</p>
+                <div class="price">शुरुआती कीमत: ₹599</div>
+                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
+            </div>
         </div>
-    </footer>
 
-</body>
-</html>
+        <!-- 6. कंबल और बेडशीट -->
+        <div class="card">
+            <img src="blanket.jpg" alt="कंबल और बेडशीट" onerror="this.style.display='none'">
+            <div class="card-content">
+                <h2>कंबल और बेडशीट कलेक्शन</h2>
+                <p>मखमली कंबल, रजाई कवर और डबल बेडशीट सेट</p>
+                <div class="price">शुरुआती कीमत: ₹699</div>
