@@ -1,225 +1,119 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Fancy Vastralaya</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f6f8;
-            color: #333;
-            text-align: center;
-        }
-        header {
-            background-color: #881337;
-            color: white;
-            padding: 25px 15px;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 28px;
-        }
-        header p {
-            margin: 8px 0 10px;
-            font-size: 14px;
-            color: #fce7f3;
-        }
-        .timing-badge {
-            display: inline-block;
-            background-color: #9f1239;
-            border: 1px solid #fda4af;
-            color: #fff1f2;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-        .header-btns {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .call-btn, .map-btn {
-            display: inline-block;
-            padding: 10px 18px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            color: white;
-        }
-        .call-btn { background-color: #2563eb; }
-        .map-btn { background-color: #d97706; }
-        .offer-banner {
-            background: linear-gradient(90deg, #f59e0b, #ea580c);
-            color: white;
-            padding: 12px 15px;
-            font-weight: bold;
-            font-size: 15px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-        }
-        .container {
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 0 15px;
-        }
-        .shop-banner {
-            width: 100%;
-            max-height: 250px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-        }
-        .card img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            display: block;
-            background-color: #e5e7eb;
-        }
-        .card-content { padding: 20px; }
-        .card h2 {
-            margin: 0 0 8px;
-            font-size: 22px;
-            color: #1f2937;
-        }
-        .card p {
-            margin: 0 0 12px;
-            color: #4b5563;
-            font-size: 15px;
-        }
-        .price {
-            color: #dc2626;
-            font-weight: bold;
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
-        .btn {
-            display: inline-block;
-            background-color: #22c55e;
-            color: white;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        .btn:hover { background-color: #16a34a; }
-        footer {
-            background-color: #1e293b;
-            color: #f8fafc;
-            padding: 28px 15px;
-            margin-top: 30px;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-        footer strong {
-            font-size: 18px;
-            display: block;
-            margin-bottom: 5px;
-        }
-        .footer-links { margin-top: 12px; }
-        .footer-links a {
-            color: #38bdf8;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 0 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Fancy Vastralaya</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#f4f6f8;color:#333;text-align:center}
+header{background:#881337;color:#fff;padding:20px 15px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 10px;font-size:14px;color:#fce7f3}
+.time{display:inline-block;background:#9f1239;border:1px solid #fda4af;padding:5px 12px;border-radius:20px;font-size:13px;margin-bottom:12px}
+.btns a{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px;color:#fff;margin:4px}
+.call{background:#2563eb}
+.map{background:#d97706}
+.offer{background:#ea580c;color:#fff;padding:10px;font-weight:bold;font-size:14px}
+.box{max-width:600px;margin:15px auto;padding:0 15px}
+.card{background:#fff;border-radius:12px;overflow:hidden;margin-bottom:18px;box-shadow:0 3px 8px rgba(0,0,0,0.08)}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.pad{padding:18px}
+.card h2{margin:0 0 6px;font-size:20px}
+.card p{margin:0 0 10px;color:#555;font-size:14px}
+.price{color:#dc2626;font-weight:bold;font-size:17px;margin-bottom:12px}
+.wa{display:inline-block;background:#22c55e;color:#fff;text-decoration:none;padding:10px 22px;border-radius:8px;font-weight:bold;font-size:15px}
+footer{background:#1e293b;color:#f8fafc;padding:24px 15px;margin-top:25px;font-size:14px;line-height:1.7}
+footer strong{font-size:18px;display:block;margin-bottom:4px}
+footer a{color:#38bdf8;text-decoration:none;font-weight:bold}
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>New Fancy Vastralaya</h1>
-        <p>फैंसी साड़ियाँ, सूट, लहंगे और रेडीमेड कपड़ों का बेहतरीन संग्रह</p>
-        <div class="timing-badge">🕒 दुकान खुलने का समय: सुबह 9:00 बजे से रात 9:00 बजे तक (रोज़ाना)</div>
-        <div class="header-btns">
-            <a href="tel:+919934774423" class="call-btn">📞 अभी कॉल करें</a>
-            <a href="https://google.com" target="_blank" class="map-btn">📍 दुकान की लोकेशन (Map)</a>
-        </div>
-    </header>
+<header>
+<h1>New Fancy Vastralaya</h1>
+<p>फैंसी साड़ियाँ, सूट, लहंगे और रेडीमेड कपड़ों का बेहतरीन संग्रह</p>
+<div class="time">🕒 समय: सुबह 9:00 से रात 9:00 बजे तक (रोज़ाना)</div>
+<div class="btns">
+<a href="tel:+919934774423" class="call">📞 अभी कॉल करें</a>
+<a href="https://google.com" target="_blank" class="map">📍 दुकान की लोकेशन</a>
+</div>
+</header>
 
-    <div class="offer-banner">
-        🎉 विशेष ऑफर: शादी-विवाह और थोक खरीदारी पर भारी छूट उपलब्ध! 🎉
-    </div>
+<div class="offer">🎉 विशेष ऑफर: शादी-विवाह और थोक खरीदारी पर भारी छूट उपलब्ध! 🎉</div>
 
-    <div class="container">
-        <img src="dukaan.jpg" alt="New Fancy Vastralaya दुकान" class="shop-banner" onerror="this.style.display='none'">
+<div class="box">
+<img src="dukaan.jpg" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:18px" onerror="this.style.display='none'">
 
-        <div class="card">
-            <img src="saree.jpg" alt="बनारसी और फैंसी साड़ी" onerror="this.style.display='none'">
-            <div class="card-content">
-                <h2>बनारसी और फैंसी साड़ी कलेक्शन</h2>
-                <p>शादी-विवाह और त्योहारों के लिए लेटेस्ट डिज़ाइन</p>
-                <div class="price">शुरुआती कीमत: ₹799</div>
-                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
-            </div>
-        </div>
+<div class="card">
+<img src="saree.jpg" onerror="this.style.display='none'">
+<div class="pad">
+<h2>बनारसी और फैंसी साड़ी कलेक्शन</h2>
+<p>शादी-विवाह और त्योहारों के लिए लेटेस्ट डिज़ाइन</p>
+<div class="price">शुरुआती कीमत: ₹799</div>
+<a href="https://wa.me्ते,%20मुझे%20साड़ी%20कलेक्शन%20देखना%20है" class="wa">WhatsApp पर ऑर्डर करें</a>
+</div>
+</div>
 
-        <div class="card">
-            <img src="suit.jpg" alt="लेडीज सूट और कुर्ती सेट" onerror="this.style.display='none'">
-            <div class="card-content">
-                <h2>लेडीज सूट और कुर्ती सेट</h2>
-                <p>कॉटन और पार्टी वियर सूट के आकर्षक रंग</p>
-                <div class="price">शुरुआती कीमत: ₹599</div>
-                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
-            </div>
-        </div>
+<div class="card">
+<img src="suit.jpg" onerror="this.style.display='none'">
+<div class="pad">
+<h2>लेडीज सूट और कुर्ती सेट</h2>
+<p>कॉटन और पार्टी वियर सूट के आकर्षक रंग</p>
+<div class="price">शुरुआती कीमत: ₹599</div>
+<a href="https://wa.me्ते,%20मुझे%20लेडीज%20सूट%20देखना%20है" class="wa">WhatsApp पर ऑर्डर करें</a>
+</div>
+</div>
 
-        <div class="card">
-            <img src="lehenga.jpg" alt="ब्राइडल और पार्टी लहंगा" onerror="this.style.display='none'">
-            <div class="card-content">
-                <h2>ब्राइडल और पार्टी लहंगा कलेक्शन</h2>
-                <p>शादी-विवाह के लिए खास डिज़ाइनर लहंगे</p>
-                <div class="price">शुरुआती कीमत: ₹1499</div>
-                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
-            </div>
-        </div>
+<div class="card">
+<img src="lehenga.jpg" onerror="this.style.display='none'">
+<div class="pad">
+<h2>ब्राइडल और पार्टी लहंगा कलेक्शन</h2>
+<p>शादी-विवाह के लिए खास डिज़ाइनर लहंगे</p>
+<div class="price">शुरुआती कीमत: ₹1499</div>
+<a href="https://wa.me्ते,%20मुझे%20लहंगा%20कलेक्शन%20देखना%20है" class="wa">WhatsApp पर ऑर्डर करें</a>
+</div>
+</div>
 
-        <div class="card">
-            <img src="kids.jpg" alt="मेंस और किड्स वियर" onerror="this.style.display='none'">
-            <div class="card-content">
-                <h2>मेंस और किड्स वियर</h2>
-                <p>शर्ट, जींस और बच्चों के फैंसी कपड़े</p>
-                <div class="price">शुरुआती कीमत: ₹499</div>
-                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
-            </div>
-        </div>
+<div class="card">
+<img src="kids.jpg" onerror="this.style.display='none'">
+<div class="pad">
+<h2>मेंस और किड्स वियर</h2>
+<p>शर्ट, जींस और बच्चों के फैंसी कपड़े</p>
+<div class="price">शुरुआती कीमत: ₹499</div>
+<a href="https://wa.me्ते,%20मुझे%20मेंस%20और%20किड्स%20वियर%20देखना%20है" class="wa">WhatsApp पर ऑर्डर करें</a>
+</div>
+</div>
 
-        <div class="card">
-            <img src="winter.jpg" alt="ठंड के कपड़े और जैकेट" onerror="this.style.display='none'">
-            <div class="card-content">
-                <h2>विंटर वियर (ठंड के कपड़े)</h2>
-                <p>गर्म जैकेट, स्वेटर, शॉल और इनरवियर का नया स्टॉक</p>
-                <div class="price">शुरुआती कीमत: ₹599</div>
-                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
-            </div>
-        </div>
+<div class="card">
+<img src="winter.jpg" onerror="this.style.display='none'">
+<div class="pad">
+<h2>विंटर वियर (ठंड के कपड़े)</h2>
+<p>गर्म जैकेट, स्वेटर, शॉल और इनरवियर का नया स्टॉक</p>
+<div class="price">शुरुआती कीमत: ₹599</div>
+<a href="https://wa.me्ते,%20मुझे%20विंटर%20वियर%20देखना%20है" class="wa">WhatsApp पर ऑर्डर करें</a>
+</div>
+</div>
 
-        <div class="card">
-            <img src="blanket.jpg" alt="कंबल और बेडशीट" onerror="this.style.display='none'">
-            <div class="card-content">
-                <h2>कंबल और बेडशीट कलेक्शन</h2>
-                <p>मखमली कंबल, रजाई कवर और डबल बेडशीट सेट</p>
-                <div class="price">शुरुआती कीमत: ₹699</div>
-                <a href="https://wa.me" class="btn">WhatsApp पर ऑर्डर करें</a>
-            </div>
-        </div>
-    </div>
+<div class="card">
+<img src="blanket.jpg" onerror="this.style.display='none'">
+<div class="pad">
+<h2>कंबल और बेडशीट कलेक्शन</h2>
+<p>मखमली कंबल, रजाई कवर और डबल बेडशीट सेट</p>
+<div class="price">शुरुआती कीमत: ₹699</div>
+<a href="https://wa.me्ते,%20मुझे%20कंबल%20और%20बेडशीट%20देखना%20है" class="wa">WhatsApp पर ऑर्डर करें</a>
+</div>
+</div>
+</div>
 
-    <footer>
-        <strong>New Fancy Vastralaya</strong>
-        प्रोपराइटर: चंद्र देव प्रसाद (Chandra Deo Prasad)<br>
-        समय: सुबह 9:00 बजे से रात 9:00 बजे तक<br>
+<footer>
+<strong>New Fancy Vastralaya</strong>
+प्रोपराइटर: चंद्र देव प्रसाद (Chandra Deo Prasad)<br>
+समय: सुबह 9:00 से रात 9:00 बजे तक<br>
+संपर्क: <a href="tel:+919934774423">+91 99347 74423</a><br>
+पता: वार्ड नंबर-15, गढ़िया चौक, हरपुर पूसा, समस्तीपुर, बिहार - 848125<br><br>
+<a href="tel:+919934774423">📞 कॉल करें</a> | 
+<a href="https://google.com" target="_blank">📍 Google Map पर देखें</a>
+</footer>
+
+</body>
+</html>
