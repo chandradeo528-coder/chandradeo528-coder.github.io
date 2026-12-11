@@ -97,6 +97,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    cursor: pointer;
   }
 
   .btn-gold {
@@ -288,6 +289,7 @@
     font-weight: 700;
     color: #fff;
     background: var(--wa);
+    cursor: pointer;
   }
 
   /* 5. शादी-विवाह विशेष बैनर बॉक्स */
@@ -321,6 +323,7 @@
     border-radius: 8px;
     font-weight: 700;
     font-size: 13px;
+    cursor: pointer;
   }
 
   /* 6. हमारी विशेषताएं */
@@ -407,6 +410,7 @@
     font-weight: 700;
     font-size: 14px;
     color: #fff;
+    cursor: pointer;
   }
 </style>
 </head>
@@ -420,7 +424,7 @@
       <h1>New Fancy Vastralaya</h1>
       <p>बनारसी साड़ियाँ, डिज़ाइनर लहंगे, लेडीज सूट व पूरे परिवार के रेडीमेड कपड़ों का विशाल संग्रह</p>
       <div class="hero-btns">
-        <a href="https://whatsapp.com." target="_blank" class="btn-gold">💬 WhatsApp पर कैटलॉग देखें</a>
+        <a href="javascript:void(0)" onclick="openWA('नमस्ते New Fancy Vastralaya, मुझे नए कलेक्शन के फ़ोटो देखने हैं।')" class="btn-gold">💬 WhatsApp पर कैटलॉग देखें</a>
         <a href="https://google.com" target="_blank" class="btn-outline">📍 दुकान का पता</a>
       </div>
     </div>
@@ -464,7 +468,7 @@
             <span class="price-now">₹540 से</span>
             <span class="price-old">₹799</span>
           </div>
-          <a href="https://whatsapp.com." target="_blank" class="btn-action">WhatsApp पर ऑर्डर करें</a>
+          <a href="javascript:void(0)" onclick="openWA('नमस्ते, मुझे बनारसी और फैंसी साड़ी (₹540+) ऑर्डर करनी है।')" class="btn-action">WhatsApp पर ऑर्डर करें</a>
         </div>
       </div>
 
@@ -482,7 +486,7 @@
             <span class="price-now">₹599 से</span>
             <span class="price-old">₹850</span>
           </div>
-          <a href="https://whatsapp.com." target="_blank" class="btn-action">WhatsApp पर ऑर्डर करें</a>
+          <a href="javascript:void(0)" onclick="openWA('नमस्ते, मुझे लेडीज सूट और कुर्ती सेट (₹599+) ऑर्डर करना है।')" class="btn-action">WhatsApp पर ऑर्डर करें</a>
         </div>
       </div>
 
@@ -500,7 +504,7 @@
             <span class="price-now">₹1,499 से</span>
             <span class="price-old">₹2,200</span>
           </div>
-          <a href="https://whatsapp.com." target="_blank" class="btn-action">WhatsApp पर ऑर्डर करें</a>
+          <a href="javascript:void(0)" onclick="openWA('नमस्ते, मुझे ब्राइडल और पार्टी लहंगा (₹1499+) ऑर्डर करना है।')" class="btn-action">WhatsApp पर ऑर्डर करें</a>
         </div>
       </div>
 
@@ -518,7 +522,7 @@
             <span class="price-now">₹499 से</span>
             <span class="price-old">₹699</span>
           </div>
-          <a href="https://whatsapp.com." target="_blank" class="btn-action">WhatsApp पर ऑर्डर करें</a>
+          <a href="javascript:void(0)" onclick="openWA('नमस्ते, मुझे मेंस और किड्स वियर (₹499+) ऑर्डर करना है।')" class="btn-action">WhatsApp पर ऑर्डर करें</a>
         </div>
       </div>
 
@@ -528,7 +532,7 @@
     <div class="wedding-box">
       <h3>💍 शादी-विवाह व तिलक की पूरी खरीदारी एक ही छत के नीचे</h3>
       <p>सगाई, तिलक, हल्दी और बारात के लिए साड़ी, लहंगा, सूट और पैंट-शर्ट के पीस थोक भाव पर उपलब्ध हैं।</p>
-      <a href="https://whatsapp.com." target="_blank">शादी पैकेज के लिए पूछें →</a>
+      <a href="javascript:void(0)" onclick="openWA('नमस्ते, हमें शादी-विवाह की थोक खरीदारी के लिए जानकारी चाहिए।')">शादी पैकेज के लिए पूछें →</a>
     </div>
 
     <!-- हमारी विशेषताएं -->
@@ -566,10 +570,18 @@
   <!-- नीचे तैरता हुआ संपर्क बार -->
   <div class="sticky-bar">
     <a href="tel:+919934774423" style="background: var(--maroon);">📞 कॉल करें</a>
-    <a href="https://whatsapp.com." target="_blank" style="background: var(--wa);">💬 WhatsApp करें</a>
+    <a href="javascript:void(0)" onclick="openWA('नमस्ते New Fancy Vastralaya, मुझे कपड़ों के बारे में जानकारी चाहिए।')" style="background: var(--wa);">💬 WhatsApp करें</a>
   </div>
 
   <script>
+    // यहाँ अपना WhatsApp नंबर सेट करें (91 के साथ)
+    const whatsappNumber = "919934774423";
+
+    function openWA(message) {
+      const url = "https://whatsapp.com" + whatsappNumber + "&text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
     function filterProducts(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
