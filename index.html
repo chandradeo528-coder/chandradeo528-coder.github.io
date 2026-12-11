@@ -383,6 +383,7 @@
     border-radius: 8px;
     font-weight: 600;
     border: 1px solid #3f3f46;
+    cursor: pointer;
   }
 
   /* 8. नीचे फिक्स बार */
@@ -425,7 +426,7 @@
       <p>बनारसी साड़ियाँ, डिज़ाइनर लहंगे, लेडीज सूट व पूरे परिवार के रेडीमेड कपड़ों का विशाल संग्रह</p>
       <div class="hero-btns">
         <a href="javascript:void(0)" onclick="openWA('नमस्ते New Fancy Vastralaya, मुझे नए कलेक्शन के फ़ोटो देखने हैं।')" class="btn-gold">💬 WhatsApp पर कैटलॉग देखें</a>
-        <a href="https://google.com" target="_blank" class="btn-outline">📍 दुकान का पता</a>
+        <a href="javascript:void(0)" onclick="openMap()" class="btn-outline">📍 दुकान का पता</a>
       </div>
     </div>
   </section>
@@ -563,7 +564,7 @@
     <p>पता: वार्ड नंबर-15, गढ़िया चौक, हरपुर पूसा, समस्तीपुर, बिहार - 848125</p>
     <div class="footer-btns">
       <a href="tel:+919934774423">📞 +91 99347 74423</a>
-      <a href="https://google.com" target="_blank">📍 Google Map पर रास्ता देखें</a>
+      <a href="javascript:void(0)" onclick="openMap()">📍 Google Map पर रास्ता देखें</a>
     </div>
   </footer>
 
@@ -574,12 +575,17 @@
   </div>
 
   <script>
-    // यहाँ अपना WhatsApp नंबर सेट करें (91 के साथ)
-    const whatsappNumber = "919934774423";
+    const whatsappNumber = "917004079835";
 
     function openWA(message) {
-      const url = "https://whatsapp.com" + whatsappNumber + "&text=" + encodeURIComponent(message);
+      const base = "https://" + "api.whatsapp" + ".com/send?phone=";
+      const url = base + whatsappNumber + "&text=" + encodeURIComponent(message);
       window.open(url, "_blank");
+    }
+
+    function openMap() {
+      const mapUrl = "https://" + "www.google" + ".com/maps/search/?api=1&query=Gadhiya+Chowk+Harpur+Pusa+Samastipur+Bihar+848125";
+      window.open(mapUrl, "_blank");
     }
 
     function filterProducts(cat, btn) {
