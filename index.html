@@ -1,197 +1,132 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>New Fancy Vastralaya | Harpur Pusa, Samastipur</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #fdfbf7; color: #222; line-height: 1.6; }
-    header { background: #7a1c1c; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 1.2rem; }
-    nav a { color: #ffe8b3; text-decoration: none; margin-left: 14px; font-size: 0.9rem; }
-    .hero { text-align: center; background: #fff; padding-bottom: 24px; border-bottom: 1px solid #eee; }
-    .hero img { width: 100%; max-height: 360px; object-fit: cover; }
-    .hero h2 { margin: 16px 12px 6px; color: #7a1c1c; font-size: 1.6rem; }
-    .hero p { color: #555; padding: 0 16px; }
-    .container { max-width: 1040px; margin: 28px auto; padding: 0 16px; }
-    .sec-title { font-size: 1.4rem; color: #7a1c1c; margin-bottom: 16px; border-left: 4px solid #d4a017; padding-left: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .card { background: #fff; border: 1px solid #eadfd5; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 210px; object-fit: cover; }
-    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .price { font-size: 1.15rem; font-weight: bold; color: #1b6b3a; margin: 8px 0; }
-    .btn { background: #7a1c1c; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
-    .btn:hover { background: #5c1313; }
-    .box { background: #fff; border: 1px solid #eadfd5; border-radius: 10px; padding: 20px; margin-top: 24px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
-    .policy-list { padding-left: 18px; color: #444; }
-    .policy-list li { margin-bottom: 8px; }
-    footer { background: #222; color: #eee; text-align: center; padding: 24px 16px; margin-top: 40px; font-size: 0.92rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Fancy Vastralaya</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f1f3f6;color:#212121}
+header{background:#2874f0;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:1.15rem}
+.search{flex:1;min-width:200px;max-width:440px;padding:8px 12px;border:none;border-radius:4px}
+.cart-btn{background:#fb641b;color:#fff;border:none;padding:8px 14px;border-radius:4px;font-weight:700;cursor:pointer}
+.cats{background:#fff;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #ddd}
+.cat{padding:6px 14px;border:1px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;white-space:nowrap}
+.cat.active{background:#2874f0;color:#fff;border-color:#2874f0}
+.banner{width:100%;max-height:320px;object-fit:cover;display:block}
+.wrap{max-width:1100px;margin:16px auto;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border-radius:6px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:space-between}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:4px}
+.title{font-weight:600;margin:8px 0 4px;font-size:.95rem}
+.price{font-size:1.1rem;font-weight:700;color:#388e3c;margin-bottom:8px}
+.btns{display:flex;gap:6px}
+.b1,.b2{flex:1;padding:8px;border:none;border-radius:4px;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}
+.b1{background:#ff9f00}.b2{background:#fb641b}
+.box{background:#fff;padding:18px;border-radius:6px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+h3{margin-bottom:10px;color:#2874f0}
+input,textarea{width:100%;padding:9px;margin:6px 0 12px;border:1px solid #ccc;border-radius:4px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;justify-content:flex-end}
+.drawer{background:#fff;width:100%;max-width:360px;height:100%;padding:16px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
+footer{background:#172337;color:#fff;padding:20px 16px;margin-top:28px;font-size:.9rem}
+</style>
 </head>
 <body>
 
 <header>
-  <h1>New Fancy Vastralaya</h1>
-  <nav>
-    <a href="#products">कलेक्शन</a>
-    <a href="#checkout">चेकआउट</a>
-    <a href="#policies">पॉलिसी</a>
-    <a href="#contact">संपर्क</a>
-  </nav>
+  <div class="logo">New Fancy Vastralaya</div>
+  <input class="search" id="q" placeholder="साड़ी, सूट, लहंगा, किड्स खोजें..." oninput="render()">
+  <button class="cart-btn" onclick="toggleCart(true)">कार्ट (<span id="cnt">0</span>)</button>
 </header>
 
-<section class="hero">
-  <img src="dukan.jpg" alt="New Fancy Vastralaya Showroom" />
-  <h2>हरपुर पूसा का भरोसेमंद वस्त्र शोरूम</h2>
-  <p>साड़ी, लहंगा, लेडीज सूट और पूरे परिवार के कपड़ों का शानदार संग्रह — अब सीधे ऑनलाइन ऑर्डर करें।</p>
-</section>
+<div class="cats">
+  <button class="cat active" onclick="setCat('all',this)">सभी</button>
+  <button class="cat" onclick="setCat('saree',this)">साड़ी</button>
+  <button class="cat" onclick="setCat('ethnic',this)">सूट व लहंगा</button>
+  <button class="cat" onclick="setCat('kids',this)">किड्स वियर</button>
+</div>
 
-<div class="container" id="products">
-  <h3 class="sec-title">हमारे प्रोडक्ट्स और निश्चित कीमतें (Fixed Pricing)</h3>
-  <div class="grid">
-    <div class="card">
-      <img src="saree1.jpg" alt="Banarasi Silk Saree" />
-      <div class="card-body">
-        <div>
-          <h4>बनारसी सिल्क साड़ी (Banarasi Saree)</h4>
-          <p>शादी और त्योहार के लिए प्रीमियम सिल्क साड़ी, ब्लाउज पीस सहित।</p>
-        </div>
-        <div>
-          <div class="price">₹699</div>
-          <button class="btn" onclick="selectItem('Banarasi Saree', 540)">अभी खरीदें / Buy Now</button>
-        </div>
-      </div>
-    </div>
+<img class="banner" src="dukan.jpg" alt="Showroom">
 
-    <div class="card">
-      <img src="suit.jpg" alt="Ladies Embroidered Suit" />
-      <div class="card-body">
-        <div>
-          <h4>लेडीज एम्ब्रॉयडरी सूट सेट (Ladies Suit)</h4>
-          <p>आरामदायक फैब्रिक और आकर्षक कढ़ाई वाला पार्टी वियर सूट।</p>
-        </div>
-        <div>
-          <div class="price">₹750</div>
-          <button class="btn" onclick="selectItem('Ladies Suit Set', 750)">अभी खरीदें / Buy Now</button>
-        </div>
-      </div>
-    </div>
+<div class="wrap">
+  <div class="grid" id="list"></div>
 
-    <div class="card">
-      <img src="lehenga.jpg" alt="Bridal Party Lehenga" />
-      <div class="card-body">
-        <div>
-          <h4>ब्राइडल व पार्टी लहंगा (Bridal Lehenga)</h4>
-          <p>दुल्हन और खास अवसरों के लिए हैवी वर्क डिजाइनर लहंगा।</p>
-        </div>
-        <div>
-          <div class="price">₹1,999</div>
-          <button class="btn" onclick="selectItem('Bridal Party Lehenga', 1999)">अभी खरीदें / Buy Now</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <img src="kids.jpg" alt="Mens and Kids Wear" />
-      <div class="card-body">
-        <div>
-          <h4>मेंस व किड्स कुर्ता-शर्ट सेट (Family Wear)</h4>
-          <p>पुरुषों और बच्चों के लिए आधुनिक स्टाइल के रेडीमेड कपड़े।</p>
-        </div>
-        <div>
-          <div class="price">₹599</div>
-          <button class="btn" onclick="selectItem('Mens & Kids Wear', 599)">अभी खरीदें / Buy Now</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Checkout Section -->
   <div class="box" id="checkout">
-    <h3 class="sec-title">ऑनलाइन चेकआउट (Direct Checkout)</h3>
-    <p>अपना पसंदीदा कपड़ा चुनें, जानकारी भरें और सीधे पेमेंट पूरा करें:</p>
-    <form onsubmit="placeOrder(event)">
-      <div class="form-grid">
-        <div>
-          <label>प्रोडक्ट चुनें (Select Product)</label>
-          <select id="prodSelect" onchange="updateTotal()">
-            <option value="699">बनारसी सिल्क साड़ी - ₹699</option>
-            <option value="750">लेडीज एम्ब्रॉयडरी सूट सेट - ₹750</option>
-            <option value="1999">ब्राइडल व पार्टी लहंगा - ₹1,999</option>
-            <option value="599">मेंस व किड्स वियर - ₹599</option>
-          </select>
-        </div>
-        <div>
-          <label>मात्रा (Quantity)</label>
-          <input type="number" id="qty" value="1" min="1" max="20" onchange="updateTotal()" required />
-        </div>
-        <div>
-          <label>ग्राहक का पूरा नाम (Full Name)</label>
-          <input type="text" id="custName" placeholder="अपना नाम लिखें" required />
-        </div>
-        <div>
-          <label>मोबाइल नंबर (Mobile Number)</label>
-          <input type="tel" id="custPhone" placeholder="10 अंकों का नंबर" required />
-        </div>
-      </div>
-      <div style="margin-bottom: 12px;">
-        <label>डिलीवरी का पूरा पता (Delivery Address)</label>
-        <textarea id="custAddr" rows="2" placeholder="गाँव/मोहल्ला, पोस्ट, जिला, पिनकोड" required></textarea>
-      </div>
-      <p style="font-weight:bold; font-size:1.1rem; margin-bottom:12px;">कुल देय राशि (Total Payable): <span id="totalAmt">₹699</span></p>
-      <button type="submit" class="btn">ऑर्डर कन्फर्म करें व पेमेंट पर जाएं (Proceed to Pay)</button>
+    <h3>डायरेक्ट चेकआउट</h3>
+    <p id="summary" style="font-weight:600;margin-bottom:8px">कार्ट में कोई आइटम नहीं है</p>
+    <form onsubmit="payNow(event)">
+      <input id="cname" placeholder="पूरा नाम" required>
+      <input id="cphone" type="tel" placeholder="मोबाइल नंबर" required>
+      <textarea id="caddr" rows="2" placeholder="पूरा डिलीवरी पता" required></textarea>
+      <button class="b2" style="width:100%;padding:12px;font-size:1rem">ऑर्डर कन्फर्म व पेमेंट करें</button>
     </form>
-    <p id="orderMsg" style="margin-top:12px; color:#1b6b3a; font-weight:bold;"></p>
+    <p id="msg" style="color:#388e3c;font-weight:700;margin-top:10px"></p>
   </div>
 
-  <!-- Policies & Legal Info -->
-  <div class="box" id="policies">
-    <h3 class="sec-title">Refund, Cancellation & Privacy Policy</h3>
-    <ul class="policy-list">
-      <li><strong>Cancellation Policy:</strong> ऑर्डर करने के 12 घंटे के भीतर या सामान डिस्पैच (भेजे जाने) से पहले आप हमारे मोबाइल नंबर (+91 99347 74423) पर कॉल या WhatsApp करके ऑर्डर रद्द (Cancel) कर सकते हैं।</li>
-      <li><strong>Refund Policy & Timeline:</strong> यदि आपको गलत या क्षतिग्रस्त (Damaged) कपड़ा प्राप्त होता है, तो डिलीवरी के 48 घंटे के भीतर सूचित करें। प्रोडक्ट की जांच के बाद <strong>5 से 7 कार्य दिवसों (5–7 Business Days)</strong> के अंदर आपकी पूरी राशि मूल पेमेंट माध्यम (बैंक खाते/UPI/कार्ड) में वापस कर दी जाएगी।</li>
-      <li><strong>Shipping Policy:</strong> ऑर्डर कन्फर्म होने के 2 से 5 कार्य दिवसों में डिलीवरी की जाती है।</li>
-      <li><strong>Privacy Policy:</strong> ग्राहकों का नाम, पता और मोबाइल नंबर केवल ऑर्डर डिलीवरी और बिलिंग के लिए सुरक्षित रखा जाता है और किसी तीसरे पक्ष के साथ साझा नहीं किया जाता।</li>
-    </ul>
-  </div>
-
-  <!-- About & Contact -->
-  <div class="box" id="contact">
-    <h3 class="sec-title">About Us & Contact Details</h3>
-    <p><strong>Trade Name:</strong> New Fancy Vastralaya</p>
-    <p><strong>Legal Name (As per PAN):</strong> CHANDRA DEO PRASAD</p>
-    <p><strong>Address:</strong> Ward No-15, Gadhiya Chowk, Harpur Pusa, Samastipur, Bihar - 848125</p>
-    <p><strong>Phone / WhatsApp:</strong> +91 99347 74423</p>
+  <div class="box">
+    <h3>ग्राहक नीतियां</h3>
+    <p><b>कैंसिलेशन:</b> ऑर्डर के 12 घंटे के भीतर या डिस्पैच से पहले +91 99347 74423 पर रद्द करें।</p>
+    <p><b>रिफंड:</b> क्षतिग्रस्त या गलत उत्पाद पर 48 घंटे में सूचित करें; जांच के बाद 5–7 कार्य दिवसों में मूल माध्यम से पूरा रिफंड।</p>
+    <p><b>शिपिंग:</b> ऑर्डर के 2–5 कार्य दिवसों में डिलीवरी।</p>
+    <p><b>प्राइवेसी:</b> ग्राहक विवरण केवल डिलीवरी व बिलिंग हेतु सुरक्षित रहते हैं।</p>
   </div>
 </div>
 
 <footer>
-  <p>© 2027 New Fancy Vastralaya | Legal Proprietor: CHANDRA DEO PRASAD</p>
+  <p><b>Trade Name:</b> New Fancy Vastralaya | <b>Legal Name (PAN):</b> CHANDRA DEO PRASAD</p>
+  <p>Ward No-15, Gadhiya Chowk, Harpur Pusa, Samastipur, Bihar - 848125 | Ph: +91 99347 74423</p>
 </footer>
 
-<script>
-  function updateTotal() {
-    const price = parseInt(document.getElementById('prodSelect').value, 10);
-    const qty = parseInt(document.getElementById('qty').value || 1, 10);
-    document.getElementById('totalAmt').innerText = '₹' + (price * qty);
-  }
-  function selectItem(name, price) {
-    document.getElementById('prodSelect').value = price;
-    updateTotal();
-    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
-  }
-  function placeOrder(e) {
-    e.preventDefault();
-    const total = document.getElementById('totalAmt').innerText;
-    // जब Instamojo अप्रूव हो जाए, तो नीचे दी गई लाइन में अपना Instamojo Payment Link डाल सकते हैं:
-    // window.location.href = "YOUR_INSTAMOJO_PAYMENT_LINK";
-    document.getElementById('orderMsg').innerText =
-      'धन्यवाद! आपका ' + total + ' का ऑर्डर दर्ज हो गया है। ऑनलाइन पेमेंट लिंक सक्रिय होते ही आप सीधे भुगतान कर सकेंगे।';
-  }
-</script>
+<div class="modal" id="modal" onclick="if(event.target===this)toggleCart(false)">
+  <div class="drawer">
+    <div>
+      <h3>आपका शॉपिंग कार्ट</h3>
+      <div id="cartItems"></div>
+    </div>
+    <div>
+      <p style="font-weight:700;margin:10px 0">कुल: ₹<span id="total">0</span></p>
+      <button class="b2" style="width:100%;padding:10px" onclick="goCheckout()">चेकआउट करें</button>
+    </div>
+  </div>
+</div>
 
+<script>
+const items=[
+  {id:1,c:'saree',n:'बनारसी सिल्क साड़ी',p:699,img:'saree1.jpg'},
+  {id:2,c:'ethnic',n:'लेडीज एम्ब्रॉयडरी सूट',p:750,img:'suit.jpg'},
+  {id:3,c:'ethnic',n:'ब्राइडल पार्टी लहंगा',p:1999,img:'lehenga.jpg'},
+  {id:4,c:'kids',n:'किड्स कुर्ता सेट 1',p:499,img:'kids1.jpg'},
+  {id:5,c:'kids',n:'किड्स पार्टी ड्रेस 2',p:599,img:'kids2.jpg'},
+  {id:6,c:'kids',n:'किड्स कॉटन सेट 3',p:549,img:'kids3.jpg'},
+  {id:7,c:'kids',n:'गर्ल्स फैंसी फ्रॉक 4',p:649,img:'kids4.jpg'},
+  {id:8,c:'kids',n:'फैमिली कॉम्बो वियर 5',p:699,img:'kids5.jpg'}
+];
+let cur='all',cart={};
+function setCat(c,el){cur=c;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  document.getElementById('list').innerHTML=items.filter(i=>(cur==='all'||i.c===cur)&&i.n.toLowerCase().includes(q))
+  .map(i=>`<div class="card"><img src="${i.img}"><div class="title">${i.n}</div><div class="price">₹${i.p}</div><div class="btns"><button class="b1" onclick="add(${i.id})">कार्ट में जोड़ें</button><button class="b2" onclick="buy(${i.id})">अभी खरीदें</button></div></div>`).join('');
+}
+function add(id){cart[id]=(cart[id]||0)+1;sync()}
+function buy(id){cart={[id]:1};sync();goCheckout()}
+function sync(){
+  let n=0,t=0,h='';
+  for(let id in cart){const it=items.find(x=>x.id==id);n+=cart[id];t+=it.p*cart[id];h+=`<p style="margin:8px 0">${it.n} × ${cart[id]} = ₹${it.p*cart[id]}</p>`}
+  document.getElementById('cnt').innerText=n;
+  document.getElementById('total').innerText=t;
+  document.getElementById('cartItems').innerHTML=h||'<p>कार्ट खाली है</p>';
+  document.getElementById('summary').innerText=n?`कुल आइटम: ${n} | देय राशि: ₹${t}`:'कार्ट में कोई आइटम नहीं है';
+}
+function toggleCart(s){document.getElementById('modal').style.display=s?'flex':'none'}
+function goCheckout(){toggleCart(false);document.getElementById('checkout').scrollIntoView({behavior:'smooth'})}
+function payNow(e){
+  e.preventDefault();
+  if(!Object.keys(cart).length)return alert('कृपया पहले कोई प्रोडक्ट चुनें');
+  document.getElementById('msg').innerText='ऑर्डर दर्ज हो गया है! कुल राशि: ₹'+document.getElementById('total').innerText;
+}
+render();
+</script>
 </body>
 </html>
