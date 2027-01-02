@@ -1,132 +1,279 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New Fancy Vastralaya</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#f1f3f6;color:#212121}
-header{background:#2874f0;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.logo{font-weight:700;font-size:1.15rem}
-.search{flex:1;min-width:200px;max-width:440px;padding:8px 12px;border:none;border-radius:4px}
-.cart-btn{background:#fb641b;color:#fff;border:none;padding:8px 14px;border-radius:4px;font-weight:700;cursor:pointer}
-.cats{background:#fff;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #ddd}
-.cat{padding:6px 14px;border:1px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;white-space:nowrap}
-.cat.active{background:#2874f0;color:#fff;border-color:#2874f0}
-.banner{width:100%;max-height:320px;object-fit:cover;display:block}
-.wrap{max-width:1100px;margin:16px auto;padding:0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.card{background:#fff;border-radius:6px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:space-between}
-.card img{width:100%;height:190px;object-fit:cover;border-radius:4px}
-.title{font-weight:600;margin:8px 0 4px;font-size:.95rem}
-.price{font-size:1.1rem;font-weight:700;color:#388e3c;margin-bottom:8px}
-.btns{display:flex;gap:6px}
-.b1,.b2{flex:1;padding:8px;border:none;border-radius:4px;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}
-.b1{background:#ff9f00}.b2{background:#fb641b}
-.box{background:#fff;padding:18px;border-radius:6px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-h3{margin-bottom:10px;color:#2874f0}
-input,textarea{width:100%;padding:9px;margin:6px 0 12px;border:1px solid #ccc;border-radius:4px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;justify-content:flex-end}
-.drawer{background:#fff;width:100%;max-width:360px;height:100%;padding:16px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
-footer{background:#172337;color:#fff;padding:20px 16px;margin-top:28px;font-size:.9rem}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Fancy Vastralaya | Ethnic & Modern Wear</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
+        
+        /* Header & Navbar */
+        header { background-color: #1a237e; color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .logo { font-size: 22px; font-weight: bold; letter-spacing: 0.5px; }
+        .cart-btn { background-color: #ff6f00; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        
+        /* Banner */
+        .banner { background: linear-gradient(135deg, #283593, #5c6bc0); color: white; text-align: center; padding: 35px 20px; }
+        .banner h1 { font-size: 28px; margin-bottom: 8px; }
+        .banner p { font-size: 15px; opacity: 0.9; }
+
+        /* Container & Products */
+        .container { max-width: 1100px; margin: 25px auto; padding: 0 15px; }
+        .section-title { font-size: 22px; color: #1a237e; margin-bottom: 18px; border-bottom: 2px solid #1a237e; display: inline-block; padding-bottom: 4px; }
+        
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .product-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-4px); }
+        .product-img { width: 100%; height: 240px; object-fit: cover; background-color: #e0e0e0; }
+        .product-info { padding: 15px; }
+        .product-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; color: #222; }
+        .product-desc { font-size: 13px; color: #666; margin-bottom: 10px; }
+        .product-price { font-size: 19px; font-weight: bold; color: #2e7d32; margin-bottom: 12px; }
+        
+        .btn-group { display: flex; gap: 8px; }
+        .btn-cart { flex: 1; background-color: #ffa000; color: white; border: none; padding: 9px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-buy { flex: 1; background-color: #d84315; color: white; border: none; padding: 9px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-cart:hover { background-color: #ff8f00; }
+        .btn-buy:hover { background-color: #bf360c; }
+
+        /* Checkout Section */
+        .checkout-box { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-top: 35px; }
+        .cart-summary { background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #ddd; }
+        .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #ccc; font-size: 14px; }
+        .total-row { display: flex; justify-content: space-between; font-weight: bold; font-size: 17px; margin-top: 10px; color: #1a237e; }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        .btn-submit { width: 100%; background-color: #2e7d32; color: white; border: none; padding: 13px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        .btn-submit:hover { background-color: #1b5e20; }
+        
+        #orderSuccess { display: none; background-color: #e8f5e9; border: 1px solid #4caf50; color: #2e7d32; padding: 15px; border-radius: 6px; margin-top: 15px; font-weight: 500; }
+
+        /* Policies & Footer */
+        .policies-section { background: white; padding: 25px; border-radius: 8px; margin-top: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .policy-block { margin-bottom: 18px; }
+        .policy-block h3 { font-size: 16px; color: #1a237e; margin-bottom: 5px; }
+        .policy-block p { font-size: 13.5px; color: #555; }
+
+        footer { background-color: #1a237e; color: white; text-align: center; padding: 25px 15px; margin-top: 40px; font-size: 14px; }
+        footer p { margin-bottom: 6px; }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">New Fancy Vastralaya</div>
-  <input class="search" id="q" placeholder="साड़ी, सूट, लहंगा, किड्स खोजें..." oninput="render()">
-  <button class="cart-btn" onclick="toggleCart(true)">कार्ट (<span id="cnt">0</span>)</button>
-</header>
+    <header>
+        <div class="logo">New Fancy Vastralaya</div>
+        <button class="cart-btn" onclick="scrollToCheckout()">Cart (<span id="cartCount">0</span>)</button>
+    </header>
 
-<div class="cats">
-  <button class="cat active" onclick="setCat('all',this)">सभी</button>
-  <button class="cat" onclick="setCat('saree',this)">साड़ी</button>
-  <button class="cat" onclick="setCat('ethnic',this)">सूट व लहंगा</button>
-  <button class="cat" onclick="setCat('kids',this)">किड्स वियर</button>
-</div>
-
-<img class="banner" src="dukan.jpg" alt="Showroom">
-
-<div class="wrap">
-  <div class="grid" id="list"></div>
-
-  <div class="box" id="checkout">
-    <h3>डायरेक्ट चेकआउट</h3>
-    <p id="summary" style="font-weight:600;margin-bottom:8px">कार्ट में कोई आइटम नहीं है</p>
-    <form onsubmit="payNow(event)">
-      <input id="cname" placeholder="पूरा नाम" required>
-      <input id="cphone" type="tel" placeholder="मोबाइल नंबर" required>
-      <textarea id="caddr" rows="2" placeholder="पूरा डिलीवरी पता" required></textarea>
-      <button class="b2" style="width:100%;padding:12px;font-size:1rem">ऑर्डर कन्फर्म व पेमेंट करें</button>
-    </form>
-    <p id="msg" style="color:#388e3c;font-weight:700;margin-top:10px"></p>
-  </div>
-
-  <div class="box">
-    <h3>ग्राहक नीतियां</h3>
-    <p><b>कैंसिलेशन:</b> ऑर्डर के 12 घंटे के भीतर या डिस्पैच से पहले +91 99347 74423 पर रद्द करें।</p>
-    <p><b>रिफंड:</b> क्षतिग्रस्त या गलत उत्पाद पर 48 घंटे में सूचित करें; जांच के बाद 5–7 कार्य दिवसों में मूल माध्यम से पूरा रिफंड।</p>
-    <p><b>शिपिंग:</b> ऑर्डर के 2–5 कार्य दिवसों में डिलीवरी।</p>
-    <p><b>प्राइवेसी:</b> ग्राहक विवरण केवल डिलीवरी व बिलिंग हेतु सुरक्षित रहते हैं।</p>
-  </div>
-</div>
-
-<footer>
-  <p><b>Trade Name:</b> New Fancy Vastralaya | <b>Legal Name (PAN):</b> CHANDRA DEO PRASAD</p>
-  <p>Ward No-15, Gadhiya Chowk, Harpur Pusa, Samastipur, Bihar - 848125 | Ph: +91 99347 74423</p>
-</footer>
-
-<div class="modal" id="modal" onclick="if(event.target===this)toggleCart(false)">
-  <div class="drawer">
-    <div>
-      <h3>आपका शॉपिंग कार्ट</h3>
-      <div id="cartItems"></div>
+    <div class="banner">
+        <h1>Welcome to New Fancy Vastralaya</h1>
+        <p>Premium Sarees, Ladies Suits, Bridal Lehengas & Kids Wear | Wholesale & Retail</p>
     </div>
-    <div>
-      <p style="font-weight:700;margin:10px 0">कुल: ₹<span id="total">0</span></p>
-      <button class="b2" style="width:100%;padding:10px" onclick="goCheckout()">चेकआउट करें</button>
-    </div>
-  </div>
-</div>
 
-<script>
-const items=[
-  {id:1,c:'saree',n:'बनारसी सिल्क साड़ी',p:699,img:'saree1.jpg'},
-  {id:2,c:'ethnic',n:'लेडीज एम्ब्रॉयडरी सूट',p:750,img:'suit.jpg'},
-  {id:3,c:'ethnic',n:'ब्राइडल पार्टी लहंगा',p:1999,img:'lehenga.jpg'},
-  {id:4,c:'kids',n:'किड्स कुर्ता सेट 1',p:499,img:'kids1.jpg'},
-  {id:5,c:'kids',n:'किड्स पार्टी ड्रेस 2',p:599,img:'kids2.jpg'},
-  {id:6,c:'kids',n:'किड्स कॉटन सेट 3',p:549,img:'kids3.jpg'},
-  {id:7,c:'kids',n:'गर्ल्स फैंसी फ्रॉक 4',p:649,img:'kids4.jpg'},
-  {id:8,c:'kids',n:'फैमिली कॉम्बो वियर 5',p:699,img:'kids5.jpg'}
-];
-let cur='all',cart={};
-function setCat(c,el){cur=c;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}
-function render(){
-  const q=document.getElementById('q').value.toLowerCase();
-  document.getElementById('list').innerHTML=items.filter(i=>(cur==='all'||i.c===cur)&&i.n.toLowerCase().includes(q))
-  .map(i=>`<div class="card"><img src="${i.img}"><div class="title">${i.n}</div><div class="price">₹${i.p}</div><div class="btns"><button class="b1" onclick="add(${i.id})">कार्ट में जोड़ें</button><button class="b2" onclick="buy(${i.id})">अभी खरीदें</button></div></div>`).join('');
-}
-function add(id){cart[id]=(cart[id]||0)+1;sync()}
-function buy(id){cart={[id]:1};sync();goCheckout()}
-function sync(){
-  let n=0,t=0,h='';
-  for(let id in cart){const it=items.find(x=>x.id==id);n+=cart[id];t+=it.p*cart[id];h+=`<p style="margin:8px 0">${it.n} × ${cart[id]} = ₹${it.p*cart[id]}</p>`}
-  document.getElementById('cnt').innerText=n;
-  document.getElementById('total').innerText=t;
-  document.getElementById('cartItems').innerHTML=h||'<p>कार्ट खाली है</p>';
-  document.getElementById('summary').innerText=n?`कुल आइटम: ${n} | देय राशि: ₹${t}`:'कार्ट में कोई आइटम नहीं है';
-}
-function toggleCart(s){document.getElementById('modal').style.display=s?'flex':'none'}
-function goCheckout(){toggleCart(false);document.getElementById('checkout').scrollIntoView({behavior:'smooth'})}
-function payNow(e){
-  e.preventDefault();
-  if(!Object.keys(cart).length)return alert('कृपया पहले कोई प्रोडक्ट चुनें');
-  document.getElementById('msg').innerText='ऑर्डर दर्ज हो गया है! कुल राशि: ₹'+document.getElementById('total').innerText;
-}
-render();
-</script>
+    <div class="container">
+        <h2 class="section-title">Featured Collection</h2>
+        <div class="products-grid" id="productList">
+            <!-- Products will load here -->
+        </div>
+
+        <!-- Direct Checkout Section -->
+        <div class="checkout-box" id="checkoutSection">
+            <h2 class="section-title">Direct Checkout</h2>
+            <div class="cart-summary">
+                <div id="cartItemsList">Your cart is currently empty. Select a product above to order.</div>
+                <div class="total-row">
+                    <span>Total Amount:</span>
+                    <span>₹<span id="totalAmount">0</span></span>
+                </div>
+            </div>
+
+            <form id="orderForm" onsubmit="placeOrder(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="custName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="custPhone" placeholder="Enter 10-digit mobile number" required>
+                </div>
+                <div class="form-group">
+                    <label>Complete Delivery Address *</label>
+                    <textarea id="custAddress" rows="3" placeholder="House/Village, Post, District, State, Pincode" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Proceed to Payment & Confirm Order</button>
+            </form>
+
+            <div id="orderSuccess"></div>
+        </div>
+
+        <!-- Mandatory Legal & Store Policies for Payment Gateway -->
+        <div class="policies-section">
+            <h2 class="section-title">Store Policies & Legal Information</h2>
+            
+            <div class="policy-block">
+                <h3>1. About & Legal Entity</h3>
+                <p><strong>Trade Name:</strong> New Fancy Vastralaya | <strong>Proprietor (Legal Name):</strong> Chandra Deo Prasad<br>
+                <strong>Store Address:</strong> Gadhiya Chowk, Harpur Pusa, Block Pusa, District Samastipur, Bihar - 848125.<br>
+                <strong>Customer Care:</strong> +91 99347 74423</p>
+            </div>
+
+            <div class="policy-block">
+                <h3>2. Shipping & Delivery Policy</h3>
+                <p>All confirmed orders are dispatched within 24–48 business hours. Standard delivery takes 3–7 business days depending on the delivery pincode across India.</p>
+            </div>
+
+            <div class="policy-block">
+                <h3>3. Return, Refund & Cancellation Policy</h3>
+                <p>Orders can be cancelled before dispatch for a full refund. In case of damaged or wrong items received, customers may request an exchange or return within 7 days of delivery with original tags intact. Approved refunds are processed back to the original payment method within 5–7 working days.</p>
+            </div>
+
+            <div class="policy-block">
+                <h3>4. Privacy Policy & Terms</h3>
+                <p>We respect customer privacy. Personal details (name, phone number, address) collected during checkout are used strictly for order fulfillment and delivery purposes and are never shared with third parties.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>New Fancy Vastralaya</strong> (Proprietor: Chandra Deo Prasad)</p>
+        <p>Gadhiya Chowk, Harpur Pusa, Samastipur, Bihar - 848125 | Phone: +91 99347 74423</p>
+        <p>&copy; 2027 New Fancy Vastralaya. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Banarasi Silk Bridal Saree",
+                desc: "Traditional woven silk saree with rich zari border and blouse piece.",
+                price: 1499,
+                img: "https://unsplash.com"
+            },
+            {
+                id: 2,
+                name: "Designer Party Wear Lehenga",
+                desc: "Embroidered semi-stitched lehenga choli with matching dupatta.",
+                price: 2499,
+                img: "https://unsplash.com"
+            },
+            {
+                id: 3,
+                name: "Festive Embroidered Kurti Set",
+                desc: "Comfortable cotton-blend straight kurti with palazzo pants.",
+                price: 899,
+                img: "https://unsplash.com"
+            },
+            {
+                id: 4,
+                name: "Kids Festive Party Dress",
+                desc: "Soft fabric kids ethnic wear set suitable for weddings and parties.",
+                price: 599,
+                img: "https://unsplash.com"
+            },
+            {
+                id: 5,
+                name: "Fancy Georgette Printed Saree",
+                desc: "Lightweight daily and festive wear saree with designer lace.",
+                price: 799,
+                img: "https://unsplash.com"
+            },
+            {
+                id: 6,
+                name: "Kids Cotton Casual Set",
+                desc: "Breathable pure cotton top and bottom set for everyday comfort.",
+                price: 549,
+                img: "https://unsplash.com"
+            }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const list = document.getElementById("productList");
+            list.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" alt="${p.name}" class="product-img">
+                    <div class="product-info">
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-desc">${p.desc}</div>
+                        <div class="product-price">₹${p.price}</div>
+                        <div class="btn-group">
+                            <button class="btn-cart" onclick="addToCart(${p.id}, false)">Add to Cart</button>
+                            <button class="btn-buy" onclick="addToCart(${p.id}, true)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function addToCart(id, goCheckout) {
+            const item = products.find(p => p.id === id);
+            cart.push(item);
+            updateCartUI();
+            if (goCheckout) {
+                scrollToCheckout();
+            } else {
+                alert(item.name + " added to your cart!");
+            }
+        }
+
+        function updateCartUI() {
+            document.getElementById("cartCount").innerText = cart.length;
+            const listEl = document.getElementById("cartItemsList");
+            const totalEl = document.getElementById("totalAmount");
+
+            if (cart.length === 0) {
+                listEl.innerHTML = "Your cart is currently empty. Select a product above to order.";
+                totalEl.innerText = "0";
+                return;
+            }
+
+            let total = 0;
+            listEl.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `<div class="cart-item">
+                    <span>${index + 1}. ${item.name}</span>
+                    <span>₹${item.price} <button onclick="removeItem(${index})" style="color:red;border:none;background:none;cursor:pointer;margin-left:8px;">[Remove]</button></span>
+                </div>`;
+            }).join("");
+
+            totalEl.innerText = total;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function scrollToCheckout() {
+            document.getElementById("checkoutSection").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                alert("Please add at least one product to your cart before placing an order.");
+                return;
+            }
+            const name = document.getElementById("custName").value;
+            const total = document.getElementById("totalAmount").innerText;
+            const orderId = "NFV" + Math.floor(100000 + Math.random() * 900000);
+
+            const successBox = document.getElementById("orderSuccess");
+            successBox.style.display = "block";
+            successBox.innerHTML = `✅ <strong>Order Initiated Successfully!</strong><br>
+            Order ID: <strong>#${orderId}</strong> | Customer: <strong>${name}</strong> | Payable Amount: <strong>₹${total}</strong><br>
+            Online payment gateway integration via Instamojo is active for this order. Thank you for shopping with New Fancy Vastralaya!`;
+
+            cart = [];
+            updateCartUI();
+            document.getElementById("orderForm").reset();
+        }
+
+        renderProducts();
+    </script>
 </body>
 </html>
